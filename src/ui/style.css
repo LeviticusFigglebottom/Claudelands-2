@@ -603,3 +603,18 @@ body { font-family: var(--ui-font); user-select: none; }
   background: rgba(0,0,0,0.4); border: 1px solid rgba(255,220,160,0.3);
   color: #ffe8c0; padding: 6px 8px; font: inherit; letter-spacing: 0.1em;
 }
+
+/* Phones in landscape (and other short screens): the menus scroll instead of
+   spilling off the top, and everything tightens up a size. */
+@media (max-height: 560px) {
+  #title-screen { justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 64px 0 64px; box-sizing: border-box; }
+  #title-screen .mm-logo-sm { display: none; }
+  .mm-back { position: fixed; bottom: 12px; left: 16px; z-index: 2; padding: 8px 10px; background: rgba(0,0,0,0.55); }
+  .mm-menu { gap: 8px; margin-top: 0; width: min(560px, 86vw); }
+  .mm-btn { font-size: 18px; padding: 9px 16px; }
+  .mm-btn .mm-sub { font-size: 11px; margin-top: 2px; }
+  .mm-settings, .mm-detail { margin-top: 6px; padding: 10px 14px; }
+  .mm-trees { flex-direction: column; gap: 8px; }
+  #title-screen .t-logo { font-size: clamp(40px, 9vw, 80px); }
+  .mm-press { margin-top: 24px; }
+}

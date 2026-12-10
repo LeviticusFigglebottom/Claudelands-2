@@ -170,6 +170,22 @@ export class Player implements Damageable {
     el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
+  /** Touch look (phones): the same turn as mouse movement, without pointer lock. */
+  touchLook(dx: number, dy: number): void {
+    if (this.paused) return;
+    const zoomNow = 1 + ((state.activeWeapon?.stats.zoom ?? 1) - 1) * this.adsAmount;
+    const sens = 0.0021 * (1 - this.adsAmount * 0.55) / Math.max(1, zoomNow / 1.8);
+    this.yaw -= dx * sens;
+    this.pitch = clamp(this.pitch - dy * sens, -1.45, 1.45);
+    this.swayX = clamp(this.swayX + dx * 0.0004, -0.03, 0.03);
+    this.swayY = clamp(this.swayY + dy * 0.0004, -0.03, 0.03);
+  }
+
+  /** Touch buttons (phones): hold-to-fire and aim-down-sights. */
+  setTouchFire(on: boolean): void { this.mouseDown = on && !this.paused; }
+  setTouchAds(on: boolean): void { this.adsHeld = on; }
+  get touchAds(): boolean { return this.adsHeld; }
+
   // ------------------------------------------------------------------ gear
   recomputeVitals(): void {
     const sh = state.shield;

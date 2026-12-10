@@ -70,38 +70,3 @@ export const PLAYER_LINES: Record<string, PlayerLineSet> = {
     legendary: ['Worthy.', 'This will hurt them beautifully.', 'Heavy. GOOD.'],
   },
 };
-
-// ---- THUG MODE (Extras): every playable character's mouth is replaced by
-// one unified pool of catastrophically over-the-top hype bellows, in loving
-// tribute to a certain corner of the internet. Audio-only novelty toggle.
-export const THUG_LINES: string[] = [
-  'I\u2019M ABOUT TO CUM!!',
-  'THAT MIGHT JUST BE WHAT I NEED TO BUST!',
-  'YOU FUCKING THE SHIT OUT OF ME BRO!!',
-  'DO THE THUG SHAKER!!',
-  'I\u2019M BUSTING\u2026 YES, I\u2019M BUSTING\u2026!!',
-  'I\u2019M ABOUT TO BLOW!!',
-  'A well-timed ability can help make short work of your adversaries.',
-  'Stay away from those oranges, and have fun in Hamburg!',
-  'Lay off the bacon, egg, and cheeses, JRC!',
-  'FNRK!!',
-  'A little elbow grease and we\u2019ll be a well-oiled machine!',
-  'AAAAAAAAAAAAAAAAAA!!',
-  'Another one down, another rope shot!',
-  'EXPOSEEEE ME! EXPOSEEEE ME!!',
-  'I\u2019M GOONING IN MY FUCKING PISS BRO!!',
-  'Enemy? Dead. Balloon knot? Heh\u2026 bred.',
-  'I\u2019M ABOUT TO CUM, MON!! OH MI GAAD!!',
-  'BUS. BUS. BUS!! I\u2019M BUSSIN\u2019!!',
-  'YES KING!! YEEES KING!!',
-  'WHO MADE THAT MESS? YOU MADE THAT MESS!!',
-  'OH MY GOD!! OH MY GOOOOD!!',
-  'CAN I CUM? CAN I CUM?! PLEASE!!',
-  'I\u2019M ABOUT TO NUT, MON!!',
-  'I\u2019M ABOUT TO BUS, YA HEAR?!',
-  'I\u2019M ABOUT TO BLOW, BREDRIN!!',
-  'MMMMH!! MMMMMMH!!',
-  'UGHHH\u2026 WOOOOO!!',
-  'AH\u2014 AH\u2014 AHHHHH!!',
-  'HOOOO\u2026 HAAAAH\u2026 WOOO!!',
-];

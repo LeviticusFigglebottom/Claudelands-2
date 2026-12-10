@@ -9,7 +9,7 @@
 import { QUESTS, SIDE_QUESTS } from '../src/data/quests';
 import { WIRE_LOGS } from '../src/data/flavor';
 import { RITA_RACE_LINES } from '../src/data/race';
-import { PLAYER_LINES, THUG_LINES } from '../src/data/playerlines';
+import { PLAYER_LINES } from '../src/data/playerlines';
 import {
   ANNOUNCER_WAVE_START, ANNOUNCER_BOSS_WAVE, ANNOUNCER_WAVE_CLEAR,
   ANNOUNCER_PLAYER_DOWN, ANNOUNCER_SECOND_WIND, ANNOUNCER_STREAK, ANNOUNCER_WELCOME,
@@ -36,7 +36,6 @@ const VOICE_TAG: Record<string, string> = {
   wick: 'jittery, over-bright, brittle cheer, talks slightly too fast, two hundred years alone',
   coil: 'brisk, clipped, storm-proof forewoman, dry gallows warmth underneath',
   bet: 'precise hushed whisper, dry wit, a forecast officer who has not raised her voice in twenty years',
-  thug: '', // per-line direction only — see THUG_TAGS (the deadpan lines need the contrast)
   wirelog: 'weary, haunted, distant',
 };
 
@@ -93,41 +92,6 @@ for (const set of Object.values(PLAYER_LINES)) {
   }
 }
 
-// ---- THUG MODE: one pool, every trigger, zero dignity — each line gets
-// its own dramatic read (screams, groans, or deadpan where the joke is
-// the contrast)
-const THUG_TAGS: Record<string, string> = {
-  'I\u2019M ABOUT TO CUM!!': 'ecstatic screaming',
-  'THAT MIGHT JUST BE WHAT I NEED TO BUST!': 'ecstatic screaming',
-  'YOU FUCKING THE SHIT OUT OF ME BRO!!': 'overwhelmed dramatic screaming',
-  'DO THE THUG SHAKER!!': 'commanding hype-man shout',
-  'I\u2019M BUSTING\u2026 YES, I\u2019M BUSTING\u2026!!': 'a deep dramatic groan building into a triumphant scream',
-  'I\u2019M ABOUT TO BLOW!!': 'panicked screaming',
-  'A well-timed ability can help make short work of your adversaries.': 'calm, composed tutorial narrator, completely serious',
-  'Stay away from those oranges, and have fun in Hamburg!': 'cheerful hollering, sincere',
-  'Lay off the bacon, egg, and cheeses, JRC!': 'scolding, exasperated yelling',
-  'FNRK!!': 'a single strangled shout',
-  'A little elbow grease and we\u2019ll be a well-oiled machine!': 'chipper, absurdly enthusiastic',
-  'AAAAAAAAAAAAAAAAAA!!': 'pure sustained screaming at the top of the lungs',
-  'Another one down, another rope shot!': 'triumphant groaning shout',
-  'EXPOSEEEE ME! EXPOSEEEE ME!!': 'desperate dramatic wailing scream, drawn out',
-  'I\u2019M GOONING IN MY FUCKING PISS BRO!!': 'unhinged overwhelmed screaming',
-  'Enemy? Dead. Balloon knot? Heh\u2026 bred.': 'smug self-satisfied one-liner with a low chuckle',
-  'I\u2019M ABOUT TO CUM, MON!! OH MI GAAD!!': 'exaggerated thick Jamaican patois accent, ecstatic screaming, drawn out syllables',
-  'BUS. BUS. BUS!! I\u2019M BUSSIN\u2019!!': 'rapid urgent chanting building to a scream',
-  'YES KING!! YEEES KING!!': 'enthusiastic submissive hollering, drawn out',
-  'WHO MADE THAT MESS? YOU MADE THAT MESS!!': 'call-and-response shouting, accusatory then delighted',
-  'OH MY GOD!! OH MY GOOOOD!!': 'overwhelmed ecstatic screaming, second one longer',
-  'CAN I CUM? CAN I CUM?! PLEASE!!': 'begging escalating to a wail',
-  'I\u2019M ABOUT TO NUT, MON!!': 'exaggerated thick Jamaican patois accent, one triumphant drawn-out scream',
-  'I\u2019M ABOUT TO BUS, YA HEAR?!': 'exaggerated thick Jamaican patois accent, one urgent drawn-out shout',
-  'I\u2019M ABOUT TO BLOW, BREDRIN!!': 'exaggerated thick Jamaican patois accent, one panicked drawn-out scream',
-  'MMMMH!! MMMMMMH!!': 'deep closed-mouth ecstatic moaning, the second longer and higher',
-  'UGHHH\u2026 WOOOOO!!': 'a low guttural groan releasing into a delighted whoop',
-  'AH\u2014 AH\u2014 AHHHHH!!': 'staccato gasps building into one long ecstatic cry',
-  'HOOOO\u2026 HAAAAH\u2026 WOOO!!': 'breathless panting whoops, exhausted and delighted',
-};
-for (const line of THUG_LINES) add('thug', line, line, THUG_TAGS[line] ?? 'screaming, ecstatic');
 
 // ---- BIG NAZDA: numbered templates bake number-free (voKey strips digits,
 // so "WAVE 12!" finds the "WAVE!" recording); {boss} expands per boss

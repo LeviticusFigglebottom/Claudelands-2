@@ -11,6 +11,7 @@ import { audio } from '../audio/synth';
 import { TRACKS } from '../data/race';
 import { RACE_DIFFICULTIES } from '../data/race';
 import { coop, MAX_PARTY } from '../net/coop';
+import { inArtifact } from '../net/transport';
 
 export type StartMode = 'new' | 'veteran' | 'endless';
 
@@ -98,7 +99,7 @@ export class MainMenu {
       <div class="t-super">A RUST-BITTEN LOOTER-SHOOTER</div>
       <div class="t-logo">CLAUDELANDS <span class="two">2</span></div>
       <div class="t-tag">“Rust never sleeps. Neither do the guns.”</div>
-      <div class="mm-press">PRESS ANY KEY</div>`;
+      <div class="mm-press">${matchMedia('(pointer: coarse)').matches ? 'TAP TO START' : 'PRESS ANY KEY'}</div>`;
   }
 
   private renderMenu(): void {
@@ -109,7 +110,7 @@ export class MainMenu {
         <button class="mm-btn" id="mm-endless">ENDLESS MODE<span class="mm-sub">the crucible — waves without end${best > 0 ? ` · best: wave ${best}` : ''}</span></button>
         <button class="mm-btn" id="mm-race">RACE<span class="mm-sub">any circuit, three laps — solo practice or a grid duel</span></button>
         <button class="mm-btn" id="mm-coop">CO-OP<span class="mm-sub">party up — four contractors, no server, one shared story${coop.active ? ` · <b>LIVE: ${coop.code}</b>` : ''}</span></button>
-        <button class="mm-btn" id="mm-extras">EXTRAS<span class="mm-sub">cheats, toggles, and one deeply cursed voice pack</span></button>
+        <button class="mm-btn" id="mm-extras">EXTRAS<span class="mm-sub">cheats and toggles</span></button>
         <button class="mm-btn" id="mm-settings">SETTINGS<span class="mm-sub">look, feel, and how much the screen shakes</span></button>
       </div>`);
     this.root.querySelector('#mm-campaign')?.addEventListener('click', () => { audio.uiClick(); this.screen = 'campaign'; this.render(); });
@@ -123,8 +124,7 @@ export class MainMenu {
 
   // ---------------------------------------------------------- extras
   // Same visual language as SETTINGS (rows, toggles, sliders) -- the cheats
-  // are dials now, not hardwired constants. Thug mode stays a toggle;
-  // there is no half thug.
+  // are dials now, not hardwired constants.
   private renderExtras(): void {
     const p = prefs();
     const toggle = (key: keyof Prefs, label: string, hint: string) => `
@@ -145,8 +145,6 @@ export class MainMenu {
     this.chrome(`
       <div class="t-super">EXTRAS \u2014 TOYS, CHEATS, AND REGRETS</div>
       <div class="mm-settings">
-        <div class="mm-set-group">THE CURSED SHELF</div>
-        ${toggle('thugMode', 'Thug Mode', 'your character\u2019s voicelines, replaced by the sauce. audio only. you did this to yourself.')}
         <div class="mm-set-group">CHEATS</div>
         ${slider('cheatSpeed', 'Gotta Go Fast', 'move-speed multiplier, applied instantly \u2014 far left is OFF', 1, 2.5, 0.05)}
         ${slider('cheatLevel', 'Skip Leg Day', 'campaign level floor on run start or save load \u2014 far left is OFF', 1, 50, 1)}
@@ -210,6 +208,7 @@ export class MainMenu {
           <div><div class="mm-set-label">Same-device party</div><div class="mm-set-hint">two tabs in this browser instead of the internet — great for testing the ropes</div></div>
           <button class="mm-toggle ${this.coopLocal ? 'on' : ''}" id="coop-local">${this.coopLocal ? 'ON' : 'OFF'}</button>
         </div>
+        ${inArtifact() && !this.coopLocal ? '<div class="mm-slot-sub">party line runs through this page: friends open the same link, signed in, with Contributor or Editor access.</div>' : ''}
         ${coop.lastError ? `<div class="mm-slot-sub" style="color:#ff5a5a">${coop.lastError}</div>` : ''}
         ${this.coopBusy ? '<div class="mm-slot-sub">dialling…</div>' : ''}`;
 

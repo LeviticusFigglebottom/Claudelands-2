@@ -15,7 +15,6 @@ export interface Prefs {
   fov: number;               // 60..100
   saturation: number;        // 0.8..1.5
   // ---- EXTRAS (main-menu fun tab): cheats + novelty toggles
-  thugMode: boolean;         // player voicelines swap to the thug sauce pool
   cheatSpeed: number;        // move-speed multiplier, 1 = off (up to 2.5)
   cheatLevel: number;        // level floor applied on run start/load, 1 = off
   cheatTravel: boolean;      // every fast-travel station pre-discovered
@@ -35,7 +34,6 @@ export const DEFAULT_PREFS: Prefs = {
   characterVoices: true,
   fov: 75,
   saturation: 1.22,
-  thugMode: false,
   cheatSpeed: 1,
   cheatLevel: 1,
   cheatTravel: false,

@@ -28,7 +28,7 @@ import { ENEMIES } from '../data/enemies';
 import { spawnBoss, type BossId } from '../game/boss';
 import { applyDamage } from '../game/combat';
 import type { ItemInstance, ElementId } from '../game/types';
-import { LocalTransport, PeerTransport, makePartyCode, type Transport } from './transport';
+import { LocalTransport, PeerTransport, RoomTransport, inArtifact, makePartyCode, type Transport } from './transport';
 import { remotePlayers } from './remoteplayers';
 
 export const MAX_PARTY = 4;
@@ -125,6 +125,7 @@ class CoopSession {
   isHost = false;
   code = '';
   selfPid = '';
+  private knockGen = 0;
   lastError = '';
   /** Remote members only, keyed by pid. */
   members = new Map<string, PartyMember>();
@@ -183,7 +184,18 @@ class CoopSession {
 
   private async openTransport(local: boolean, isHost: boolean): Promise<void> {
     const ev = {
-      onOpen: () => { if (!isHost) this.sendToHost({ t: 'hello', ...this.hooks!.identity() }); },
+      onOpen: () => {
+        if (isHost) return;
+        // the artifact room can drop a message, so knock until the host answers
+        const gen = ++this.knockGen;
+        const knock = () => {
+          if (gen !== this.knockGen || this.isHost) return;
+          if (this.selfPid || this.lastError) return;
+          this.sendToHost({ t: 'hello', ...this.hooks!.identity() });
+          setTimeout(knock, 2000);
+        };
+        knock();
+      },
       onPeerConnect: () => { /* identity arrives with hello */ },
       onPeerDisconnect: (addr: string) => this.onPipeClosed(addr),
       onMessage: (addr: string, msg: unknown) => this.onMessage(addr, msg as Msg),
@@ -193,9 +205,12 @@ class CoopSession {
         this.hooks?.onPartyChanged();
       },
     };
+    // As a claude.ai artifact, WebRTC is blocked: ride the page's live room.
     this.transport = local
       ? new LocalTransport(this.code, isHost, ev)
-      : await PeerTransport.create(this.code, isHost, ev);
+      : inArtifact()
+        ? await RoomTransport.create(this.code, isHost, ev)
+        : await PeerTransport.create(this.code, isHost, ev);
   }
 
   leave(): void {
@@ -208,6 +223,7 @@ class CoopSession {
   }
 
   private teardown(): void {
+    this.knockGen++;
     this.transport?.close();
     this.transport = null;
     this.active = false;
@@ -476,15 +492,19 @@ class CoopSession {
     const pid = this.addrToPid.get(addr);
     switch (msg.t) {
       case 'hello': {
-        if (this.members.size + 1 >= MAX_PARTY) { this.transport?.send(addr, { t: 'full' }); return; }
-        const newPid = 'P' + this.nextPid++;
-        this.addrToPid.set(addr, newPid);
-        this.pidToAddr.set(newPid, addr);
-        const member: PartyMember = {
-          pid: newPid, name: msg.name, classId: msg.classId, lastSeen: this.now,
-          ...emptyState(),
-        };
-        this.members.set(newPid, member);
+        // a repeated knock (the welcome was lost) gets the same seat again
+        const again = pid !== undefined && this.members.has(pid);
+        if (!again && this.members.size + 1 >= MAX_PARTY) { this.transport?.send(addr, { t: 'full' }); return; }
+        const newPid = again ? pid! : 'P' + this.nextPid++;
+        if (!again) {
+          this.addrToPid.set(addr, newPid);
+          this.pidToAddr.set(newPid, addr);
+          const member: PartyMember = {
+            pid: newPid, name: msg.name, classId: msg.classId, lastSeen: this.now,
+            ...emptyState(),
+          };
+          this.members.set(newPid, member);
+        }
         this.transport?.send(addr, {
           t: 'welcome', pid: newPid,
           members: [
@@ -493,6 +513,7 @@ class CoopSession {
           ],
           quests: questSystem.sharedRows(),
         });
+        if (again) return;
         this.sendToAll({ t: 'join', pid: newPid, name: msg.name, classId: msg.classId }, newPid);
         this.hooks?.toast(`<b>${msg.name}</b> joined the party (${this.members.size + 1}/${MAX_PARTY})`, '#3ddc4e');
         this.hooks?.onPartyChanged();

@@ -48,6 +48,7 @@ import { vehicles } from './game/vehicle';
 import { race, formatRaceTime } from './game/race';
 import { RACE_DIFFICULTIES, RITA_GREETINGS, CHECKPOINTS, TRACKS, trackById } from './data/race';
 import { respawnCine } from './ui/respawn';
+import { touchControls } from './ui/touch';
 import { holocall } from './ui/holocall';
 import { announcer } from './game/announcer';
 import { playerVoice } from './game/playervoice';
@@ -1708,6 +1709,19 @@ mainMenu.show({
   },
 });
 applyPrefs();
+// phones and tablets: on-screen stick, look pad and buttons (auto-detected)
+touchControls.init({
+  look: (dx, dy) => player.touchLook(dx, dy),
+  fire: (on) => player.setTouchFire(on),
+  ads: (on) => player.setTouchAds(on),
+  adsOn: () => player.touchAds,
+  mode: () => {
+    if (!started) return 'menu';
+    if (cinematicT >= 0 || cinema.active || shipTravel.active || respawnCine.active) return 'cine';
+    if (openPanel !== 'none') return 'panel';
+    return vehicles.driving ? 'drive' : 'play';
+  },
+});
 canvas.addEventListener('click', () => {
   if (started && cinematicT < 0 && openPanel === 'none' && document.pointerLockElement !== canvas) canvas.requestPointerLock();
 });

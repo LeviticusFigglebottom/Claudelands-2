@@ -58,8 +58,6 @@ export const VOICES: Record<string, VoiceProfile> = {
   sable: { id: 'sable', basePitch: 172, range: 0.3, rate: 5.2, wave: 'triangle', formantShift: 1.04, breath: 0.12, vibrato: 3, drawl: 1.12, gain: 0.15 },     // Stormcaller: cool, charged
   kez: { id: 'kez', basePitch: 205, range: 0.42, rate: 7.4, wave: 'sawtooth', formantShift: 1.12, breath: 0.1, vibrato: 2, drawl: 0.8, gain: 0.14 },          // Houndmaster: quick, bright
   tovah: { id: 'tovah', basePitch: 96, range: 0.28, rate: 4.4, wave: 'square', formantShift: 0.86, breath: 0.22, vibrato: 0, drawl: 1.3, gain: 0.16 },        // Ravager: gravel avalanche
-  // THUG MODE: a foghorn of pure enthusiasm
-  thug: { id: 'thug', basePitch: 88, range: 0.5, rate: 5.0, wave: 'sawtooth', formantShift: 0.82, breath: 0.1, vibrato: 6, drawl: 1.3, gain: 0.2 },
   // two hundred years alone with forty lamps: quick, bright, slightly cracked
   wick: { id: 'wick', basePitch: 198, range: 0.46, rate: 6.9, wave: 'triangle', formantShift: 1.12, breath: 0.14, vibrato: 4, drawl: 0.85, gain: 0.15 },
   // two hundred years of lamp oil and patience: low, level, quietly amused
